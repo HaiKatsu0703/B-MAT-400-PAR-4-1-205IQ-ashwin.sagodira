@@ -5,11 +5,13 @@
 ## File description:
 ## 205IQ
 ##
-import math
+import math as m
 import sys
 
+tab = []    
+
 def error(argv):
-    if (len(argv) != 3):
+    if (len(argv) < 3 or len(argv) > 5):
         print("Wrong number of arguments")
         return False
     for i in range (1, len(argv)):
@@ -21,10 +23,38 @@ def error(argv):
             return False
     return True
 
+def normal_dist(x, y):
+    i = 0
+    res = 0
+    while (i != 200):
+        res = (1 / (y * m.sqrt(2 * m.pi))) * m.exp(-0.5 * (pow(i - x, 2)) / pow(y,2))
+        tab.append(res)
+        i += 1
+
+def find_percentage(x, y, min, max):
+    i = min
+    res = 0.0
+    while (i != max):
+        res += (1 / (y * m.sqrt(2 * m.pi))) * m.exp(-0.5 * (pow(i - x, 2)) / pow(y,2))
+        i += 1
+    return res * 100
 
 def main(argv):
     if error(argv) == False:
         exit(84)
+
+    if (len(argv) == 3):
+        normal_dist(int(argv[1]), int(argv[2]))
+        for i in range (0, 200):
+            print(i, "%.5f" % tab[i])
+    
+    if (len(argv) == 4):
+        res = find_percentage(int(argv[1]), int(argv[2]), 0, int(argv[3]))
+        print(str(round(res, 1)) + "% of people have an IQ inferior to " + str(argv[3]))
+
+    if (len(argv) == 5):
+        res = find_percentage(int(argv[1]), int(argv[2]), int(argv[3]), int(argv[4]))
+        print(str(round(res, 1)) + "% of people have an IQ between " + str(argv[3]) + " and " + str(argv[4]))
 
 
 if (__name__ == "__main__"):
