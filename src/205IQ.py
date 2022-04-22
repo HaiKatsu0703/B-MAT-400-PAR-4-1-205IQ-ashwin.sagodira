@@ -27,17 +27,20 @@ def normal_dist(x, y):
     i = 0
     res = 0
     while (i != 200):
-        res = (1 / (y * m.sqrt(2 * m.pi))) * m.exp(-0.5 * (pow(i - x, 2)) / pow(y,2))
+        res = (1 / (y * m.sqrt(2 * m.pi))) * m.exp(-1 * (pow(i - x, 2)) / (2* pow(y,2)))
         tab.append(res)
         i += 1
 
+def normal_dist_single(x, ite, y):
+    return (1 / (y * m.sqrt(2 * m.pi))) * m.exp(-1 * (pow(ite - x, 2)) / (2* pow(y,2)))
+
 def find_percentage(x, y, min, max):
-    i = min
+    i = min * 100
     res = 0.0
-    while (i != max):
-        res += (1 / (y * m.sqrt(2 * m.pi))) * m.exp(-0.5 * (pow(i - x, 2)) / pow(y,2))
+    while (i != max * 100):
+        res += normal_dist_single(x, i / 100, y) ##(1 / (y * m.sqrt(2 * m.pi))) * m.exp(-1 * (pow(i - x, 2)) / (2* pow(y,2)))
         i += 1
-    return res * 100
+    return res
 
 def main(argv):
     if error(argv) == False:
