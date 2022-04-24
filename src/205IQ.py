@@ -21,6 +21,8 @@ def error(argv):
         if int(argv[i]) < 0 or int(argv[i]) > 200:
             print("Arguments have to be between 0 and 200")
             return False
+    if (len(argv) == 5 and argv[4] < argv[3]):
+        return False
     return True
 
 def normal_dist(x, y):
